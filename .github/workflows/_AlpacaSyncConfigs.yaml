@@ -44,7 +44,7 @@ jobs:
 
       - name: Determine Configs To Sync
         id: DetermineConfigsToSync
-        uses: cosmoconsult/Alpaca-Actions/Actions/DetermineConfigsToSync@v2.12
+        uses: cosmoconsult/Alpaca-Actions/Actions/DetermineConfigsToSync@v2.13
         with:
           shell: pwsh
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -55,7 +55,7 @@ jobs:
 
       - name: Read secrets
         id: ReadSecrets
-        uses: microsoft/AL-Go-Actions/ReadSecrets@v10.0
+        uses: microsoft/AL-Go-Actions/ReadSecrets@v10.1
         with:
           shell: pwsh
           gitHubSecrets: ${{ toJson(secrets) }}
@@ -63,7 +63,7 @@ jobs:
 
       - id: SyncConfigs
         name: Sync Configs
-        uses: cosmoconsult/Alpaca-Actions/Actions/SyncConfigs@v2.12
+        uses: cosmoconsult/Alpaca-Actions/Actions/SyncConfigs@v2.13
         with:
           shell: pwsh
           token: ${{ secrets.GITHUB_TOKEN }}
